@@ -1,0 +1,178 @@
+/* =================================================================
+   ZILEX — Landing de captación (enlace de la bio)
+   Negro sobre blanco. Misma tipografía y aire que zilex.es
+   Mobile first: el bloque @media amplía a partir de 721px
+   ================================================================= */
+
+:root {
+  --ink: #111111;
+  --ink-2: #3d3d3d;
+  --muted: #8a8a8a;
+  --muted-2: #b4b4b4;
+  --line: #e2e2e2;
+  --line-2: #111111;
+  --orange: #f66e1f;
+  --wa: #25d366;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--orange); color: #fff; }
+
+.lp {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px 22px 110px;
+}
+
+/* ---------- Cabecera ---------- */
+.lp__head { margin-bottom: 48px; }
+.lp__logo img { height: 20px; width: auto; }
+
+/* ---------- Intro ---------- */
+.lp__eyebrow {
+  font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+}
+.lp__title {
+  font-size: clamp(2.3rem, 11vw, 3.1rem); font-weight: 500;
+  line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 20px;
+}
+.lp__title em { font-style: normal; color: var(--orange); }
+.lp__lead {
+  color: var(--ink-2); font-weight: 300; font-size: 1rem;
+  line-height: 1.7; margin-bottom: 22px;
+}
+.lp__perks {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 46px;
+}
+.lp__perks li {
+  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.04em;
+  color: var(--ink-2); border: 1px solid var(--line);
+  padding: 6px 13px; border-radius: 100px;
+}
+
+/* ---------- Formulario ---------- */
+.field { margin-bottom: 30px; }
+.field label {
+  display: block; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 9px;
+}
+.field .req { color: var(--orange); }
+.field .opt { letter-spacing: 0.08em; text-transform: none; color: var(--muted-2); font-weight: 400; }
+
+.field input,
+.field textarea {
+  width: 100%; font-family: inherit; font-size: 1rem; font-weight: 400;
+  color: var(--ink); background: transparent;
+  border: none; border-bottom: 1px solid var(--line);
+  padding: 9px 0 11px; border-radius: 0;
+  transition: border-color 0.3s ease;
+  -webkit-appearance: none; appearance: none;
+}
+.field textarea { resize: vertical; min-height: 92px; line-height: 1.65; }
+
+/* el texto de ejemplo, en un gris claro que se lee como fondo */
+.field input::placeholder,
+.field textarea::placeholder { color: var(--muted-2); font-weight: 300; }
+
+.field input:focus,
+.field textarea:focus { outline: none; border-bottom-color: var(--line-2); }
+
+.field input:focus-visible,
+.field textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+.field.is-mal input,
+.field.is-mal textarea { border-bottom-color: var(--orange); }
+.field__error { color: var(--orange); font-size: 0.78rem; font-weight: 300; margin-top: 8px; }
+
+/* trampa anti-robots: ni se ve ni se tabula */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.lp__submit {
+  width: 100%; margin-top: 10px; padding: 19px 24px;
+  font-family: inherit; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #ffffff; background: var(--ink);
+  border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+.lp__submit:hover { background: #000000; }
+.lp__submit:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.lp__submit[disabled] { opacity: 0.45; cursor: default; }
+
+.lp__legal {
+  font-size: 0.72rem; font-weight: 300; color: var(--muted);
+  line-height: 1.65; margin-top: 20px;
+}
+.lp__legal a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+.lp__fallo {
+  font-size: 0.82rem; font-weight: 400; color: var(--orange);
+  margin-top: 18px; line-height: 1.6;
+}
+.lp__fallo a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Confirmación ---------- */
+.lp__ok { padding: 8px 0 10px; }
+.lp__ok-mark {
+  width: 46px; height: 46px; margin-bottom: 24px; color: var(--orange);
+}
+.lp__ok-mark svg { width: 100%; height: 100%; }
+.lp__ok h2 {
+  font-size: clamp(1.9rem, 9vw, 2.4rem); font-weight: 500;
+  letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px;
+}
+.lp__ok p { color: var(--ink-2); font-weight: 300; line-height: 1.75; margin-bottom: 14px; }
+.lp__ok-alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Pie ---------- */
+.lp__foot {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
+  font-size: 0.72rem; font-weight: 300; color: var(--muted);
+}
+.lp__foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Botón de WhatsApp ---------- */
+.wa {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--wa); color: #ffffff;
+  box-shadow: 0 10px 26px -8px rgba(37, 211, 102, 0.6);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.wa svg { width: 29px; height: 29px; fill: currentColor; }
+.wa:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 34px -10px rgba(37, 211, 102, 0.7); }
+.wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* =================== A PARTIR DE TABLET =================== */
+@media (min-width: 721px) {
+  .lp { max-width: 600px; padding: 60px 32px 120px; }
+  .lp__head { margin-bottom: 72px; }
+  .lp__logo img { height: 23px; }
+  .lp__title { font-size: 3.4rem; }
+  .lp__lead { font-size: 1.05rem; max-width: 500px; }
+  .lp__perks { margin-bottom: 58px; }
+  .wa { right: 30px; bottom: 30px; width: 58px; height: 58px; }
+  .wa svg { width: 31px; height: 31px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
