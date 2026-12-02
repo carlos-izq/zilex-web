@@ -1,12 +1,16 @@
 /* =================================================================
    Recibe el formulario de /muestra y lo manda a info@zilex.es con Resend.
-   Necesita la variable de entorno RESEND_API_KEY en Vercel.
+   Necesita la clave de Resend en Vercel, con el nombre RESEND_API_KEY
+   o MailFormulario (se acepta cualquiera de los dos).
    REMITENTE se puede sobrescribir con RESEND_FROM cuando el dominio
    propio esté verificado en Resend.
    ================================================================= */
 
 const DESTINO = 'info@zilex.es';
 const REMITENTE = process.env.RESEND_FROM || 'Zilex <onboarding@resend.dev>';
+
+// La clave puede estar guardada con cualquiera de estos dos nombres en Vercel
+const CLAVE = process.env.RESEND_API_KEY || process.env.MailFormulario;
 
 const limpia = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
@@ -19,8 +23,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Método no permitido' });
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    console.error('Falta RESEND_API_KEY en las variables de entorno');
+  if (!CLAVE) {
+    console.error('Falta la clave de Resend (RESEND_API_KEY o MailFormulario)');
     return res.status(500).json({ error: 'Envío no configurado' });
   }
 
@@ -71,7 +75,7 @@ export default async function handler(req, res) {
     const envio = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${CLAVE}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -88,7 +92,8 @@ export default async function handler(req, res) {
     if (!envio.ok) {
       const detalle = await envio.text();
       console.error('Resend respondió', envio.status, detalle);
-      return res.status(502).json({ error: 'No se pudo enviar' });
+      // el codigo de Resend ayuda a diagnosticar sin abrir los registros
+      return res.status(502).json({ error: 'No se pudo enviar', codigo: envio.status });
     }
 
     return res.status(200).json({ ok: true });
