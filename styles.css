@@ -112,6 +112,7 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--line); box-shadow: 0 10px 40px -20px rgba(0,0,0,0.8);
 }
 .nav__links { display: flex; gap: 36px; }
+.nav__cta { display: flex; align-items: center; gap: 10px; }
 .nav__links a {
   font-size: 0.88rem; font-weight: 400; color: var(--muted);
   letter-spacing: 0.02em; position: relative; transition: color 0.3s ease;
@@ -367,6 +368,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .nav { padding: 14px 16px; }
   .nav__links { display: none; }
+  /* en movil solo el boton de muestra, para que no se amontonen */
+  .nav__hablemos { display: none; }
+  .nav__cta .nav__muestra { padding: 9px 15px; font-size: 0.7rem; }
   .nav.scrolled { padding: 10px 16px; }
   .hero { padding: 140px 20px 44px; }
   .services, .about, .camp { padding: 80px 18px; }

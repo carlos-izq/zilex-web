@@ -7,7 +7,7 @@
    ================================================================= */
 
 const DESTINO = 'info@zilex.es';
-const REMITENTE = process.env.RESEND_FROM || 'Zilex <onboarding@resend.dev>';
+const REMITENTE = process.env.RESEND_FROM || 'Zilex <info@zilex.es>';
 
 // La clave puede estar guardada con cualquiera de estos dos nombres en Vercel
 const CLAVE = process.env.RESEND_API_KEY || process.env.MailFormulario;
