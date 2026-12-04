@@ -12,6 +12,10 @@ const REMITENTE = process.env.RESEND_FROM || 'Zilex <info@zilex.es>';
 // La clave puede estar guardada con cualquiera de estos dos nombres en Vercel
 const CLAVE = process.env.RESEND_API_KEY || process.env.MailFormulario;
 
+const MAX_IMAGENES = 4;
+const MAX_BASE64_UNA = 2 * 1024 * 1024;   // ~1,5 MB de imagen
+const MAX_BASE64_TOTAL = 4 * 1024 * 1024; // el cuerpo de la peticion no da para mas
+
 const limpia = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 const escapa = (v) =>
@@ -42,6 +46,21 @@ export default async function handler(req, res) {
 
     if (!instagram) return res.status(400).json({ error: 'Falta el Instagram' });
 
+    // Las imagenes llegan ya reducidas desde el navegador, en base64.
+    const adjuntos = [];
+    let pesoTotal = 0;
+    if (Array.isArray(cuerpo.imagenes)) {
+      for (const im of cuerpo.imagenes.slice(0, MAX_IMAGENES)) {
+        const datos = String(im?.datos ?? '');
+        if (!/^[A-Za-z0-9+/]+={0,2}$/.test(datos)) continue;   // base64 o nada
+        if (datos.length > MAX_BASE64_UNA) continue;
+        if (pesoTotal + datos.length > MAX_BASE64_TOTAL) break;
+        pesoTotal += datos.length;
+        const nombre = limpia(im?.nombre, 80).replace(/[^\w.\- ]+/g, '_') || 'imagen.jpg';
+        adjuntos.push({ filename: nombre, content: datos });
+      }
+    }
+
     const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     const perfil = 'https://instagram.com/' + instagram.replace(/^@/, '');
 
@@ -50,6 +69,7 @@ export default async function handler(req, res) {
       `Perfil:    ${perfil}`,
       `Correo:    ${email || '—'}`,
       `Teléfono:  ${telefono || '—'}`,
+      `Imágenes:  ${adjuntos.length || '—'}`,
       '',
       'Mensaje:',
       mensaje || '—',
@@ -86,6 +106,7 @@ export default async function handler(req, res) {
         html,
         // así al pulsar Responder se contesta al cliente, no a Resend
         ...(emailValido ? { reply_to: email } : {}),
+        ...(adjuntos.length ? { attachments: adjuntos } : {}),
       }),
     });
 

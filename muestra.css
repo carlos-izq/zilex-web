@@ -1,18 +1,17 @@
 /* =================================================================
-   ZILEX — Landing de captación (enlace de la bio)
-   Negro sobre blanco. Misma tipografía y aire que zilex.es
-   Mobile first: el bloque @media amplía a partir de 721px
+   ZILEX v3.3 — Landing de captacion (enlace de la bio)
+   Negro #212221 sobre blanco. Naranja solo en el monograma.
+   Sin lineas, bordes, marcos, sombras ni degradados.
+   Mobile first: el bloque @media amplia a partir de 721px
    ================================================================= */
 
 :root {
-  --ink: #111111;
-  --ink-2: #3d3d3d;
-  --muted: #8a8a8a;
-  --muted-2: #b4b4b4;
-  --line: #e2e2e2;
-  --line-2: #111111;
-  --orange: #f66e1f;
+  --tinta: #212221;
+  --naranja: #f56d1e;
   --wa: #25d366;
+  --campo: rgba(33, 34, 33, 0.04);
+  --campo-foco: rgba(33, 34, 33, 0.07);
+  --lado: 24px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -21,155 +20,251 @@
 html { -webkit-font-smoothing: antialiased; }
 
 body {
-  font-family: 'Poppins', system-ui, sans-serif;
-  background: #ffffff;
-  color: var(--ink);
-  line-height: 1.6;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
   font-weight: 400;
+  background: #ffffff;
+  color: var(--tinta);
+  line-height: 1.55;
 }
 
 a { color: inherit; }
-img { display: block; max-width: 100%; }
-::selection { background: var(--orange); color: #fff; }
+::selection { background: var(--tinta); color: #ffffff; }
 
+/* ---------- Monograma: el unico naranja ---------- */
+.mono {
+  position: absolute;
+  top: var(--lado); left: var(--lado);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--naranja);
+  display: block;
+}
+.mono:focus-visible { outline: 1px solid var(--tinta); outline-offset: 6px; }
+
+/* ---------- Reticula ---------- */
 .lp {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 36px 22px 110px;
+  padding: calc(var(--lado) + 56px) var(--lado) 120px;
 }
 
-/* ---------- Cabecera ---------- */
-.lp__head { margin-bottom: 48px; }
-.lp__logo img { height: 20px; width: auto; }
-
-/* ---------- Intro ---------- */
+/* ---------- Bloque de entrada ---------- */
 .lp__eyebrow {
-  font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 300;
+  font-size: 14px;
+  margin-bottom: 26px;
 }
 .lp__title {
-  font-size: clamp(2.3rem, 11vw, 3.1rem); font-weight: 500;
-  line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 20px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 200;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 26px;
 }
-.lp__title em { font-style: normal; color: var(--orange); }
+.lp__title em { font-style: italic; color: inherit; }
+
 .lp__lead {
-  color: var(--ink-2); font-weight: 300; font-size: 1rem;
-  line-height: 1.7; margin-bottom: 22px;
+  font-size: 18px;
+  line-height: 1.55;
+  margin-bottom: 22px;
+  max-width: 34em;
 }
 .lp__perks {
-  list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 46px;
-}
-.lp__perks li {
-  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.04em;
-  color: var(--ink-2); border: 1px solid var(--line);
-  padding: 6px 13px; border-radius: 100px;
+  font-size: 15px;
+  margin-bottom: 64px;
 }
 
 /* ---------- Formulario ---------- */
-.field { margin-bottom: 30px; }
-.field label {
-  display: block; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 9px;
-}
-.field .req { color: var(--orange); }
-.field .opt { letter-spacing: 0.08em; text-transform: none; color: var(--muted-2); font-weight: 400; }
+.lp__form, .lp__ok { max-width: 560px; }
 
-.field input,
+.field { margin-bottom: 40px; }
+
+.field label {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 300;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
 .field textarea {
-  width: 100%; font-family: inherit; font-size: 1rem; font-weight: 400;
-  color: var(--ink); background: transparent;
-  border: none; border-bottom: 1px solid var(--line);
-  padding: 9px 0 11px; border-radius: 0;
-  transition: border-color 0.3s ease;
+  width: 100%;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--tinta);
+  background: var(--campo);
+  border: none;
+  border-radius: 0;
+  padding: 12px 14px;
+  transition: background 0.25s ease;
   -webkit-appearance: none; appearance: none;
 }
-.field textarea { resize: vertical; min-height: 92px; line-height: 1.65; }
+.field textarea { resize: vertical; min-height: 118px; }
 
-/* el texto de ejemplo, en un gris claro que se lee como fondo */
 .field input::placeholder,
-.field textarea::placeholder { color: var(--muted-2); font-weight: 300; }
+.field textarea::placeholder { color: var(--tinta); opacity: 0.45; }
 
 .field input:focus,
-.field textarea:focus { outline: none; border-bottom-color: var(--line-2); }
-
-.field input:focus-visible,
-.field textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.field textarea:focus { outline: none; background: var(--campo-foco); }
 
 .field.is-mal input,
-.field.is-mal textarea { border-bottom-color: var(--orange); }
-.field__error { color: var(--orange); font-size: 0.78rem; font-weight: 300; margin-top: 8px; }
+.field.is-mal textarea { background: var(--campo-foco); }
+
+.field__error { font-size: 14px; color: var(--tinta); margin-top: 10px; }
 
 /* trampa anti-robots: ni se ve ni se tabula */
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.lp__submit {
-  width: 100%; margin-top: 10px; padding: 19px 24px;
-  font-family: inherit; font-size: 0.82rem; font-weight: 500;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: #ffffff; background: var(--ink);
-  border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
-  transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+/* ---------- Adjuntar imagenes ---------- */
+.subir {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--campo);
+  padding: 22px 16px;
+  transition: background 0.25s ease;
 }
-.lp__submit:hover { background: #000000; }
-.lp__submit:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-.lp__submit[disabled] { opacity: 0.45; cursor: default; }
+.subir.is-encima { background: var(--campo-foco); }
+
+/* el input cubre el bloque: asi vale pulsar en cualquier punto */
+.subir__input {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+.subir__mas {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 200;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--tinta);
+  background: none; border: none; padding: 0;
+  cursor: pointer;
+  pointer-events: none;   /* pulsa el input que hay debajo */
+}
+.subir__texto { font-size: 15px; opacity: 0.45; }
+
+.subir__lista { list-style: none; margin-top: 16px; }
+.subir__lista:empty { margin-top: 0; }
+.subir__item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 0;
+}
+.subir__mini {
+  width: 52px; height: 52px;
+  object-fit: cover;
+  display: block;
+  flex: none;
+}
+.subir__nombre {
+  font-size: 14px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  flex: 1 1 auto;
+}
+.subir__quitar {
+  font-family: inherit; font-size: 14px;
+  color: var(--tinta);
+  background: none; border: none; padding: 4px 2px;
+  cursor: pointer; flex: none;
+}
+.subir__quitar:hover { opacity: 0.55; }
+
+/* ---------- Boton ---------- */
+.lp__submit {
+  display: block;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 200;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--tinta);
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 8px 0 0;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.lp__submit-txt::before { content: '( '; }
+.lp__submit-txt::after  { content: ' )'; }
+.lp__submit-txt em { font-style: normal; }
+.lp__submit:hover .lp__submit-txt em { font-style: italic; }
+.lp__submit:focus-visible { outline: 1px solid var(--tinta); outline-offset: 8px; }
+.lp__submit[disabled] { opacity: 0.4; cursor: default; }
 
 .lp__legal {
-  font-size: 0.72rem; font-weight: 300; color: var(--muted);
-  line-height: 1.65; margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 28px;
+  max-width: 42em;
 }
-.lp__legal a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.lp__legal a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
-.lp__fallo {
-  font-size: 0.82rem; font-weight: 400; color: var(--orange);
-  margin-top: 18px; line-height: 1.6;
-}
-.lp__fallo a { text-decoration: underline; text-underline-offset: 2px; }
+.lp__fallo { font-size: 14px; margin-top: 20px; }
+.lp__fallo a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
-/* ---------- Confirmación ---------- */
-.lp__ok { padding: 8px 0 10px; }
-.lp__ok-mark {
-  width: 46px; height: 46px; margin-bottom: 24px; color: var(--orange);
-}
-.lp__ok-mark svg { width: 100%; height: 100%; }
+/* ---------- Confirmacion ---------- */
 .lp__ok h2 {
-  font-size: clamp(1.9rem, 9vw, 2.4rem); font-weight: 500;
-  letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 200;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
 }
-.lp__ok p { color: var(--ink-2); font-weight: 300; line-height: 1.75; margin-bottom: 14px; }
-.lp__ok-alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.lp__ok h2 em { font-style: italic; }
+.lp__ok p { font-size: 18px; margin-bottom: 14px; }
+.lp__ok-alt a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ---------- Pie ---------- */
 .lp__foot {
   display: flex; justify-content: space-between; gap: 16px;
-  margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
-  font-size: 0.72rem; font-weight: 300; color: var(--muted);
+  margin-top: 96px;
+  font-size: 14px;
 }
-.lp__foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 
-/* ---------- Botón de WhatsApp ---------- */
+/* ---------- Boton de WhatsApp ---------- */
 .wa {
   position: fixed; right: 18px; bottom: 18px; z-index: 50;
   width: 54px; height: 54px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: var(--wa); color: #ffffff;
-  box-shadow: 0 10px 26px -8px rgba(37, 211, 102, 0.6);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 .wa svg { width: 29px; height: 29px; fill: currentColor; }
-.wa:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 34px -10px rgba(37, 211, 102, 0.7); }
-.wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.wa:hover { transform: translateY(-3px) scale(1.04); }
+.wa:focus-visible { outline: 1px solid var(--tinta); outline-offset: 4px; }
 
-/* =================== A PARTIR DE TABLET =================== */
+/* =================== ESCRITORIO =================== */
 @media (min-width: 721px) {
-  .lp { max-width: 600px; padding: 60px 32px 120px; }
-  .lp__head { margin-bottom: 72px; }
-  .lp__logo img { height: 23px; }
-  .lp__title { font-size: 3.4rem; }
-  .lp__lead { font-size: 1.05rem; max-width: 500px; }
-  .lp__perks { margin-bottom: 58px; }
+  :root { --lado: 64px; }
+  .mono { top: 56px; left: 64px; }
+  .lp { padding: 150px 64px 140px; }
+  .lp__title { font-size: 72px; }
+  .lp__submit { font-size: 40px; }
+  .lp__perks { margin-bottom: 72px; }
   .wa { right: 30px; bottom: 30px; width: 58px; height: 58px; }
   .wa svg { width: 31px; height: 31px; }
+}
+
+/* === Dos columnas: entrada al 40% izquierdo, formulario desde el 40% === */
+@media (min-width: 1101px) {
+  .lp {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: start;
+  }
+  .lp__intro { grid-column: 1; padding-right: 56px; }
+  .lp__col   { grid-column: 2; }
+  .lp__foot  { grid-column: 1 / -1; }
+  .lp__perks { margin-bottom: 0; }
 }
 
 /* Reduced motion */

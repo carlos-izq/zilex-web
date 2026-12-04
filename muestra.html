@@ -21,102 +21,112 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="muestra.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=JetBrains+Mono:wght@300&family=Newsreader:ital,opsz,wght@0,6..72,200;1,6..72,200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="muestra.css?v=2" />
 </head>
 <body>
 
+  <!-- monograma: unico punto naranja de la pagina -->
+  <a href="index.html" class="mono" aria-label="Zilex"></a>
+
   <main class="lp">
-    <header class="lp__head">
-      <a href="index.html" class="lp__logo" aria-label="Zilex">
-        <img src="assets/zilex-logo-black.svg" alt="Zilex" />
-      </a>
-    </header>
 
     <section class="lp__intro">
-      <p class="lp__eyebrow">Moda · Belleza · Joyería</p>
-      <h1 class="lp__title">Pide tu<br /><em>muestra gratis</em></h1>
+      <p class="lp__eyebrow">Moda y beauty</p>
+      <h1 class="lp__title">Pide tu muestra <em>gratis</em></h1>
       <p class="lp__lead">
         Déjanos tu Instagram y preparamos una muestra con tu producto, para que
         veas cómo quedaría tu contenido antes de decidir nada.
       </p>
-      <ul class="lp__perks">
-        <li>Sin coste</li>
-        <li>Sin compromiso</li>
-        <li>Respuesta en 24 h</li>
-      </ul>
+      <p class="lp__perks">( Sin coste ) &nbsp; ( Sin compromiso ) &nbsp; ( Respuesta en 24 h )</p>
     </section>
 
-    <!-- ===================== FORMULARIO ===================== -->
-    <form class="lp__form" id="form" novalidate>
-      <div class="field">
-        <label for="instagram">Tu Instagram <span class="req">*</span></label>
-        <input type="text" id="instagram" name="instagram" placeholder="@tumarca"
-               autocomplete="off" autocapitalize="none" spellcheck="false" required />
-        <p class="field__error" id="err-instagram" hidden>Necesitamos tu Instagram para ver tu producto.</p>
-      </div>
+    <div class="lp__col">
 
-      <div class="field">
-        <label for="email">Correo <span class="opt">(opcional)</span></label>
-        <input type="email" id="email" name="email" placeholder="hola@tumarca.com"
-               autocomplete="email" autocapitalize="none" spellcheck="false" />
-        <p class="field__error" id="err-email" hidden>Revisa el correo, parece que falta algo.</p>
-      </div>
+      <!-- ===================== FORMULARIO ===================== -->
+      <form class="lp__form" id="form" novalidate>
+        <div class="field">
+          <label for="instagram">Tu Instagram</label>
+          <input type="text" id="instagram" name="instagram" placeholder="@tumarca"
+                 autocomplete="off" autocapitalize="none" spellcheck="false" required />
+          <p class="field__error" id="err-instagram" hidden>( ! ) Necesitamos tu Instagram para ver tu producto.</p>
+        </div>
 
-      <div class="field">
-        <label for="telefono">Teléfono <span class="opt">(opcional)</span></label>
-        <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" autocomplete="tel" />
-      </div>
+        <div class="field">
+          <label for="email">Correo ( opcional )</label>
+          <input type="email" id="email" name="email" placeholder="hola@tumarca.com"
+                 autocomplete="email" autocapitalize="none" spellcheck="false" />
+          <p class="field__error" id="err-email" hidden>( ! ) Revisa el correo, parece que falta algo.</p>
+        </div>
 
-      <div class="field">
-        <label for="mensaje">Cuéntanos <span class="opt">(opcional)</span></label>
-        <textarea id="mensaje" name="mensaje" rows="4"
-                  placeholder="Hola, me gustaría ver cómo queda la prenda ___"></textarea>
-      </div>
+        <div class="field">
+          <label for="telefono">Teléfono ( opcional )</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" autocomplete="tel" />
+        </div>
 
-      <!-- trampa para robots: invisible y fuera del foco -->
-      <div class="trampa" aria-hidden="true">
-        <label for="web">No rellenar</label>
-        <input type="text" id="web" name="web" tabindex="-1" autocomplete="off" />
-      </div>
+        <div class="field">
+          <label for="mensaje">Cuéntanos ( opcional )</label>
+          <textarea id="mensaje" name="mensaje" rows="4"
+                    placeholder="Hola, me gustaría ver cómo queda la prenda ___"></textarea>
+        </div>
 
-      <button type="submit" class="lp__submit" id="submit">
-        <span class="lp__submit-txt">Quiero mi muestra</span>
-      </button>
+        <!-- ===================== IMAGENES ===================== -->
+        <div class="field">
+          <label for="imagenes">Tus imágenes ( opcional )</label>
 
-      <p class="lp__legal">
-        Al enviar aceptas que Zilex te contacte para preparar tu muestra. Tus datos
-        no se ceden a terceros. Más detalle en la
-        <a href="privacidad.html">política de privacidad</a>.
-      </p>
+          <div class="subir" id="subir">
+            <input type="file" id="imagenes" name="imagenes" accept="image/*" multiple
+                   class="subir__input" />
+            <button type="button" class="subir__mas" id="subirMas"
+                    aria-label="Añadir imágenes desde tu galería">+</button>
+            <span class="subir__texto">
+              Arrastra aquí tus fotos <span class="subir__texto-o">o pulsa el +</span>
+            </span>
+          </div>
 
-      <p class="lp__fallo" id="fallo" hidden>
-        No hemos podido enviarlo. Escríbenos por WhatsApp o a
-        <a href="mailto:info@zilex.es">info@zilex.es</a> y lo vemos.
-      </p>
-    </form>
+          <ul class="subir__lista" id="subirLista"></ul>
+          <p class="field__error" id="err-imagenes" hidden></p>
+        </div>
 
-    <!-- ===================== CONFIRMACION ===================== -->
-    <section class="lp__ok" id="ok" hidden>
-      <div class="lp__ok-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 25l7 7 14-14" />
-        </svg>
-      </div>
-      <h2>Recibido</h2>
-      <p>
-        Gracias. Revisamos tu Instagram y te escribimos con tu muestra en menos de 24 horas.
-      </p>
-      <p class="lp__ok-alt">
-        ¿Prefieres ir más rápido?
-        <a href="https://wa.me/34671340753" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.
-      </p>
-    </section>
+        <!-- trampa para robots: invisible y fuera del foco -->
+        <div class="trampa" aria-hidden="true">
+          <label for="web">No rellenar</label>
+          <input type="text" id="web" name="web" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="lp__submit" id="submit">
+          <span class="lp__submit-txt">Quiero mi <em>muestra</em></span>
+        </button>
+
+        <p class="lp__legal">
+          Al enviar aceptas que Zilex te contacte para preparar tu muestra. Tus datos
+          no se ceden a terceros. Más detalle en la
+          <a href="privacidad.html">política de privacidad</a>.
+        </p>
+
+        <p class="lp__fallo" id="fallo" hidden>
+          No hemos podido enviarlo. Escríbenos por WhatsApp o a
+          <a href="mailto:info@zilex.es">info@zilex.es</a> y lo vemos.
+        </p>
+      </form>
+
+      <!-- ===================== CONFIRMACION ===================== -->
+      <section class="lp__ok" id="ok" hidden>
+        <h2><em>Recibido</em></h2>
+        <p>
+          Gracias. Revisamos tu Instagram y te escribimos con tu muestra en menos de 24 horas.
+        </p>
+        <p class="lp__ok-alt">
+          ¿Prefieres ir más rápido?
+          <a href="https://wa.me/34671340753" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.
+        </p>
+      </section>
+
+    </div>
 
     <footer class="lp__foot">
-      <span>© 2026 Zilex Studio</span>
-      <a href="index.html">Ver la web</a>
+      <span>( © 2026 Zilex )</span>
+      <a href="index.html">( Ver la web )</a>
     </footer>
   </main>
 
@@ -128,6 +138,6 @@
     </svg>
   </a>
 
-  <script src="muestra.js?v=1"></script>
+  <script src="muestra.js?v=2"></script>
 </body>
 </html>
