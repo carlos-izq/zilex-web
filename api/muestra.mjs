@@ -61,6 +61,12 @@ export default async function handler(req, res) {
       }
     }
 
+    // el telefono y al menos una imagen son obligatorios
+    if ((telefono.match(/\d/g) || []).length < 9)
+      return res.status(400).json({ error: 'Falta el teléfono' });
+    if (!adjuntos.length)
+      return res.status(400).json({ error: 'Falta al menos una imagen' });
+
     const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     const perfil = 'https://instagram.com/' + instagram.replace(/^@/, '');
 

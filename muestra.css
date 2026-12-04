@@ -131,6 +131,7 @@ a { color: inherit; }
   transition: background 0.25s ease;
 }
 .subir.is-encima { background: var(--campo-foco); }
+.field.is-mal .subir { background: var(--campo-foco); }
 
 /* el input cubre el bloque: asi vale pulsar en cualquier punto */
 .subir__input {

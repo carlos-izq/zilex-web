@@ -32,8 +32,11 @@ const normalizaInstagram = (v) => {
 
 const emailValido = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
+/* el telefono es obligatorio: pedimos al menos 9 cifras */
+const telefonoValido = (v) => (v.match(/\d/g) || []).length >= 9;
+
 /* quita el aviso en cuanto corrige */
-['instagram', 'email'].forEach((k) => {
+['instagram', 'email', 'telefono'].forEach((k) => {
   campos[k].addEventListener('input', () => marcarError(campos[k], false));
 });
 
@@ -153,6 +156,7 @@ const anade = async (archivos) => {
     }
   }
   if (fotos.length > sitio) avisa('Como mucho ' + MAX_IMAGENES + ' imágenes.');
+  if (imagenes.length) zona.closest('.field').classList.remove('is-mal');
   pinta();
 };
 
@@ -191,12 +195,24 @@ form.addEventListener('submit', async (e) => {
 
   const instagram = normalizaInstagram(campos.instagram.value);
   const email = campos.email.value.trim();
+  const telefono = campos.telefono.value.trim();
 
   let hayFallo = false;
   if (!instagram) { marcarError(campos.instagram, true); hayFallo = true; }
   if (email && !emailValido(email)) { marcarError(campos.email, true); hayFallo = true; }
+  if (!telefonoValido(telefono)) { marcarError(campos.telefono, true); hayFallo = true; }
+
+  // sin imagen no hay muestra que preparar
+  if (!imagenes.length) {
+    zona.closest('.field').classList.add('is-mal');
+    avisa('Añade al menos una foto de tu producto.');
+    hayFallo = true;
+  }
+
   if (hayFallo) {
-    form.querySelector('.is-mal input, .is-mal textarea')?.focus();
+    const primero = form.querySelector('.field.is-mal');
+    primero?.querySelector('input:not([type="file"]), textarea')?.focus();
+    primero?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
 
@@ -210,7 +226,7 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify({
         instagram,
         email,
-        telefono: campos.telefono.value.trim(),
+        telefono,
         mensaje: campos.mensaje.value.trim(),
         imagenes: imagenes.map((im) => ({ nombre: im.nombre, datos: im.datos })),
         web: campos.web.value,            // trampa: si viene lleno, es un robot
